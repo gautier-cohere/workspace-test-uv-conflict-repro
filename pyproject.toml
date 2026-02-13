@@ -1,0 +1,23 @@
+[project]
+name = "workspace-test"
+version = "0.1.0"
+description = "Test uv workspace with conflicting optional groups"
+requires-python = ">=3.11,<3.13"
+
+[tool.uv.workspace]
+members = [
+  "pkg-a",
+  "pkg-b",
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { package = "pkg-a"},
+    { package = "pkg-b", extra = "unsafe" },
+  ],
+  [
+    { package = "pkg-a"},
+    { package = "pkg-b", extra = "all" },
+  ],
+]

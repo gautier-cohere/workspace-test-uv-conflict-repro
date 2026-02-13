@@ -1,0 +1,25 @@
+[project]
+name = "pkg-a"
+version = "0.1.0"
+description = "Package A - depends on pkg-b[safe]"
+requires-python = ">=3.11,<3.13"
+
+dependencies = [
+  "pkg-b[safe]",
+  "datasets<4",
+]
+
+[project.optional-dependencies]
+all = [
+  "pkg_a[foo]",
+  "pkg_a[bar]",
+]
+foo = [
+  "numpy"
+]
+bar = [
+  "pandas",
+]
+
+[tool.uv.sources]
+pkg-b = { workspace = true }

@@ -1,0 +1,20 @@
+[project]
+name = "pkg-b"
+version = "0.1.0"
+description = "Package B"
+requires-python = ">=3.11,<3.13"
+
+dependencies = []
+
+# extra1 and extra2 pull in conflicting numpy versions
+[project.optional-dependencies]
+all = [
+  "pkg_b[safe]",
+  "pkg_b[unsafe]",
+]
+safe = [
+  "datasets"
+]
+unsafe = [
+  "datasets>4",
+]
